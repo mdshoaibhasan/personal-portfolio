@@ -30,7 +30,15 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-To send contact emails, set your own SMTP account in `personal_portfolio/settings.py` (`EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`) and the sender and receiver addresses in `portfolioApp/views.py`. Keep real credentials out of the repository.
+Settings that must stay private are read from environment variables. `.env.example` lists them: `DJANGO_SECRET_KEY`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` (a Gmail app password) and `DEFAULT_FROM_EMAIL`. Set them before running the server, for example:
+
+```bash
+export DJANGO_SECRET_KEY="your-secret-key"
+export EMAIL_HOST_USER="you@gmail.com"
+export EMAIL_HOST_PASSWORD="your-app-password"
+```
+
+The contact form's receiver address is in `portfolioApp/views.py`. Never commit real credentials.
 
 ## Project structure
 
